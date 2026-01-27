@@ -1,4 +1,4 @@
-#include <iostream>
+﻿#include <iostream>
 #include <stdio.h>
 using namespace std;
 
@@ -12,41 +12,23 @@ struct Node { //kod 10_01
 };
 
 Node* head = nullptr; //globalny wskaznik zawsze pokazujacy pierszy wezel
-Node* LastAdded = nullptr;
-
-//void dodajNoweDane(int liczba) {
-
-//}
+Node* lastAdded;
 
 void insertNode(int key, string data) {
-    if (LastAdded = nullptr)
-        return;
     Node* newNode = new Node();
     newNode->key = key;
     newNode->data = data;
     newNode->next = nullptr;
-    LastAdded->next = newNode;
-    LastAdded = newNode;
 
-    
-
-
-    //Node* element = new Node;
-    //element->key = key;
-    /*element->next = nullptr;
-    LastAdded->next = element;
-    LastAdded = element;*/
-   // dodajNoweDane(key);
-   /*  if (head == nullptr) {
+    if (head == nullptr) {
         head = newNode; //jak nic nie ma, stworzy pierszy wezel
+        lastAdded = newNode;
+    } 
+    else {
+        lastAdded->next = newNode;
+        lastAdded = newNode;
+
     }
-    else { 
-        Node* temp = head; //zawsze idz od poczatku
-        while (temp->next != nullptr) { //az natrafisz na koniec listy
-            temp = temp->next; //jesli jeszcze nie koniec, idziemy dalej po wskaznikach
-        }
-        temp->next = newNode; //w koncu jestesmy na koncu, wiec wstawiamy nowe element
-   } */
 }
 
 void displayList() {
