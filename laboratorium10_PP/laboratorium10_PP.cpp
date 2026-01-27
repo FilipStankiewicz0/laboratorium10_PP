@@ -27,8 +27,11 @@ void insertNode(int key, string data) {
     else {
         lastAdded->next = newNode;
         lastAdded = newNode;
-
     }
+}
+
+void deleteElement(int key) {
+ // Node* elementToRemove = 
 }
 
 void displayList() {
@@ -39,21 +42,66 @@ void displayList() {
     }
 }
 
+void menu() {
+	cout << "Menu:" << endl;
+	cout << "1 - dodaj nowy element" << endl;
+    cout << "2 - usun element" << endl;
+	cout << "3 - pokaz liste" << endl;
+    cout << "9 - wyjdz z programu" << endl;
+}
+
 int main() {
-    int n, key;
+    int n, key, wybor;
     string data;
     cout << "Enter the number of nodes: ";
     cin >> n;
 
-    for (int i = 0; i < n; i++) {
+
+    do {
+        menu();
+        cout << endl << "Wybierz opcje: ";
+        cin >> wybor;
+        
+        switch (wybor) {
+        case 1:
+			cout << "Enter key and data for node: " << endl;
+            cout << "Please write integer number: ";
+            cin >> key;
+            cout << "Please write any string: ";
+            cin >> data;
+            insertNode(key, data);
+            break;
+        case 2: 
+            displayList();
+            cout << "Please choose key: ";
+            cin >> key;
+            deleteElement(key);
+            break;
+        case 3:
+            cout << "The entire list:" << endl;
+            displayList();
+            break;
+        case 9:
+            cout << "Exiting program." << endl;
+			break;
+        default:
+            cout << "Invalid option. Exiting program." << endl;
+			break;
+        }
+
+        cout << endl << endl << "Wcisnij Enter aby kontynuowac. ";
+        cin.ignore();
+        cin.get();
+        system("cls");
+
+	} while (wybor == 1 || wybor == 2 || wybor == 3);
+
+    /* for (int i = 0; i < n; i++) {
         cout << "Enter key and data for node " << i + 1 << ": " << endl;
         cout << "Please write integer number: ";
         cin >> key;
         cout << "Please write any string: ";
         cin >> data;
         insertNode(key, data);
-    }
-
-    cout << "The entire list:" << endl;
-    displayList();
+    } */
 }
